@@ -1,6 +1,6 @@
 from unittest.mock import patch
 
-from vida_utiles import *
+from vida_utiles import crear_tablero, crear_tablero_aleatorio
 
 def test_crear_tablero():
     tablero = crear_tablero(3, 4)
