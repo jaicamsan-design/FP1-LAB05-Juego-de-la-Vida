@@ -44,8 +44,17 @@ def insertar_patron(tablero: list[list[bool]], patron: list[list[bool]], pos_fil
         pos_fila (int): La fila en la que se insertará la esquina superior izquierda del patrón.
         pos_col (int): La columna en la que se insertará la esquina superior izquierda del patrón.
     """
-    for fila in tablero:
-        for elemento in fila:
+    num_filas = len(tablero)
+    num_columnas = len(tablero[0])
+    
+    for fila in range(len(patron)):
+        for elemento in range(len(patron[0])):
+            fil_destino = fila + pos_fila
+            col_destino = elemento + pos_col
+
+            if 0 <= fil_destino < num_filas or 0 <= col_destino < num_columnas:
+                print(tablero[fila][elemento])
+
             
 
 def contar_vecinos(tablero: list[list[bool]], fila: int, col: int) -> int:
@@ -73,3 +82,12 @@ def calcular_siguiente_generacion(tablero) -> list[list[bool]]:
     """
     # TODO: Ejercicio 5
     pass
+
+
+tablero = crear_tablero(5, 5)
+patron = [
+    [True, True],
+    [True, True]
+    ]
+
+insertar_patron(tablero, patron, (3, 3), (4, 4))
